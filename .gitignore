@@ -25,3 +25,6 @@ train.csv
 ashpazyar_dataset/
 tools/__pycache__/
 *.pyc
+
+# WorkBuddy local project memory
+.workbuddy-ai/
