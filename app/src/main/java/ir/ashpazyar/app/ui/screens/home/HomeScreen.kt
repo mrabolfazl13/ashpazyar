@@ -531,7 +531,7 @@ private fun CategoryTile(category: ir.ashpazyar.app.domain.model.Category, onCli
             .clickable(onClick = onClick)
             .padding(13.dp)
     ) {
-        Text(category.icon.ifBlank { "🍲" }, style = MaterialTheme.typography.headlineMedium)
+        Text(categoryGlyph(category.icon), style = MaterialTheme.typography.headlineMedium)
         Spacer(Modifier.height(8.dp))
         Text(category.title, style = MaterialTheme.typography.titleSmall, color = palette.ink, maxLines = 1)
         Text(category.subtitle, style = MaterialTheme.typography.labelSmall, color = palette.muted, maxLines = 1, overflow = TextOverflow.Ellipsis)

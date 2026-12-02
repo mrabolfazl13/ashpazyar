@@ -63,6 +63,24 @@ import kotlinx.coroutines.flow.collect
 import java.time.LocalDate
 
 
+/** نام آیکن دسته در دیتاست را به گلیف قابل نمایش تبدیل می‌کند. */
+fun categoryGlyph(icon: String): String = when (icon.trim().lowercase()) {
+    "pot" -> "🍲"
+    "timer" -> "⏱️"
+    "wallet" -> "💰"
+    "leaf" -> "🌿"
+    "globe" -> "🌍"
+    "rice" -> "🍚"
+    "fire" -> "🔥"
+    "sun" -> "☀️"
+    "bowl" -> "🥣"
+    "cake" -> "🍰"
+    "cup" -> "☕"
+    "home" -> "🏠"
+    "fish" -> "🐟"
+    else -> icon.trim().ifBlank { "🍽️" }
+}
+
 @Composable
 fun AshpaBackground(modifier: Modifier = Modifier, content: @Composable BoxScope.() -> Unit) {
     val palette = AshpaTheme.palette

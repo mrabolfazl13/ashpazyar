@@ -121,7 +121,7 @@ private fun CategoryGridCard(item: CategoryItem, onClick: () -> Unit) {
                 modifier = Modifier.size(38.dp).clip(RoundedCornerShape(12.dp)).background(Color(0x33FFFFFF)),
                 contentAlignment = Alignment.Center
             ) {
-                Text(item.category.icon.ifBlank { "🍲" }, style = MaterialTheme.typography.titleLarge)
+                Text(categoryGlyph(item.category.icon), style = MaterialTheme.typography.titleLarge)
             }
             Spacer(Modifier.weight(1f))
             Text(

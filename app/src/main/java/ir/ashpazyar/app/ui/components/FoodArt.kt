@@ -295,7 +295,7 @@ private fun DrawScope.drawRiceScene(w: Float, h: Float, u: Float, seed: Int, s: 
         }
     }
     leaf(cx - u * 0.35f, baseY - u * 0.03f, u * 0.052f, s.green, -42f)
-    steam(cx, h * 0.10f, h * 0.30f, u, s.steam, seed)
+    steam(cx, baseY - u * 0.46f, u * 0.24f, u, s.steam, seed)
 }
 
 private fun DrawScope.drawStewScene(w: Float, h: Float, u: Float, seed: Int, s: DishScene) {
@@ -346,7 +346,7 @@ private fun DrawScope.drawStewScene(w: Float, h: Float, u: Float, seed: Int, s: 
         rrect(cx + u * 0.42f, rimY - u * 0.10f, u * 0.10f, u * 0.018f, u * 0.009f, Color(0xFFD9D2C4))
         oval(cx + u * 0.35f, rimY - u * 0.055f, u * 0.045f, u * 0.028f, Color(0xFFEFE8DA))
     }
-    steam(cx, h * 0.09f, h * 0.32f, u, s.steam, seed)
+    steam(cx, rimY - u * 0.34f, u * 0.22f, u, s.steam, seed)
 }
 
 private fun DrawScope.drawKababScene(w: Float, h: Float, u: Float, seed: Int, s: DishScene) {
@@ -387,7 +387,7 @@ private fun DrawScope.drawKababScene(w: Float, h: Float, u: Float, seed: Int, s:
     drawCircle(Color(0xFFB2352A), u * 0.055f, Offset(tx, ty))
     drawCircle(Color(0xFFD95B45), u * 0.040f, Offset(tx, ty))
     drawLine(Color(0xFF7E2A20).copy(alpha = 0.6f), Offset(tx - u * 0.03f, ty), Offset(tx + u * 0.03f, ty), strokeWidth = u * 0.008f)
-    steam(cx, h * 0.12f, h * 0.24f, u, Color(0x44FFFFFF), seed, 2)
+    steam(cx, baseY - u * 0.46f, u * 0.22f, u, Color(0x44FFFFFF), seed, 2)
 }
 
 private fun DrawScope.drawSoupScene(w: Float, h: Float, u: Float, seed: Int, s: DishScene) {
@@ -417,7 +417,7 @@ private fun DrawScope.drawSoupScene(w: Float, h: Float, u: Float, seed: Int, s: 
         rrect(x, rimY + u * 0.016f, u * 0.032f, u * 0.032f, u * 0.008f, Color(0xFFE39B4B))
     }
     leaf(cx + u * 0.22f, rimY - u * 0.02f, u * 0.045f, s.green, 32f)
-    steam(cx, h * 0.09f, h * 0.32f, u, s.steam, seed)
+    steam(cx, rimY - u * 0.34f, u * 0.22f, u, s.steam, seed)
 }
 
 private fun DrawScope.drawSaladScene(w: Float, h: Float, u: Float, seed: Int, s: DishScene) {
@@ -482,7 +482,7 @@ private fun DrawScope.drawDessertScene(w: Float, h: Float, u: Float, seed: Int, 
         )
     }
     leaf(cx + u * 0.17f, moundY - u * 0.07f, u * 0.045f, s.green, 28f)
-    steam(cx, h * 0.16f, h * 0.22f, u, s.steam, seed, 2)
+    steam(cx, moundY - u * 0.30f, u * 0.20f, u, s.steam, seed, 2)
 }
 
 private fun DrawScope.drawDrinkScene(w: Float, h: Float, u: Float, seed: Int, s: DishScene) {
@@ -557,7 +557,7 @@ private fun DrawScope.drawBreakfastScene(w: Float, h: Float, u: Float, seed: Int
     drawCircle(Color(0xFFC93E33), u * 0.042f, Offset(cx + u * 0.29f, baseY + u * 0.055f))
     drawCircle(Color(0xFFE9705F), u * 0.030f, Offset(cx + u * 0.29f, baseY + u * 0.055f))
     leaf(cx - u * 0.28f, baseY + u * 0.03f, u * 0.045f, s.green, -25f)
-    steam(cx + u * 0.08f, h * 0.16f, h * 0.24f, u, s.steam, seed, 2)
+    steam(cx + u * 0.08f, baseY - u * 0.42f, u * 0.20f, u, s.steam, seed, 2)
 }
 
 private fun DrawScope.drawAppetizerScene(w: Float, h: Float, u: Float, seed: Int, s: DishScene) {
@@ -627,7 +627,7 @@ private fun DrawScope.drawBreadScene(w: Float, h: Float, u: Float, seed: Int, s:
             cap = StrokeCap.Round
         )
     }
-    steam(cx, h * 0.16f, h * 0.26f, u, s.steam, seed, 2)
+    steam(cx, baseY - u * 0.40f, u * 0.20f, u, s.steam, seed, 2)
 }
 
 private fun DrawScope.drawPastaScene(w: Float, h: Float, u: Float, seed: Int, s: DishScene) {
@@ -652,7 +652,7 @@ private fun DrawScope.drawPastaScene(w: Float, h: Float, u: Float, seed: Int, s:
     oval(cx + u * 0.01f, noodleY - u * 0.028f, u * 0.045f, u * 0.026f, Color(0xFFD9573C))
     leaf(cx - u * 0.13f, noodleY - u * 0.05f, u * 0.05f, s.green, -35f)
     leaf(cx + u * 0.15f, noodleY + u * 0.02f, u * 0.042f, s.green, 25f)
-    steam(cx, h * 0.13f, h * 0.26f, u, s.steam, seed, 2)
+    steam(cx, baseY - u * 0.40f, u * 0.20f, u, s.steam, seed, 2)
 }
 
 private fun DrawScope.drawPizzaScene(w: Float, h: Float, u: Float, seed: Int, s: DishScene) {
@@ -751,5 +751,5 @@ private fun DrawScope.drawGenericScene(w: Float, h: Float, u: Float, seed: Int, 
         }
     }
     leaf(cx + u * 0.21f, baseY - u * 0.13f, u * 0.05f, s.green, 22f)
-    steam(cx, h * 0.10f, h * 0.30f, u, s.steam, seed)
+    steam(cx, baseY - u * 0.46f, u * 0.24f, u, s.steam, seed)
 }
