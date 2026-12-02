@@ -84,8 +84,9 @@ gh run download 46114927159 -D dist/run46114927159
 - مانیفست به‌روزرسانی هنوز در GitHub Pages منتشر نشده است؛ انتشار فقط پس از وجود خروجی واقعی همان نسخه مجاز است.
 - دانلود و نصب فقط از بازار است؛ در اپ هیچ دانلودر یا نصب‌کننده APK وجود ندارد.
 
-## نسخه ۱٫۴٫۰ — در انتظار CI
+## نسخه ۱٫۴٫۰ — نتیجه CI
 
-- `versionCode = 9`، `versionName = 1.4.0`.
-- خروجی‌های این نسخه هنوز ساخته نشده‌اند؛ تا سبز شدن Workflow هیچ ادعایی درباره APK/AAB یا امضا معتبر نیست.
-- پس از اجرا، نام و حجم سه خروجی (`ashpazyar-debug.apk`، `ashpazyar-release.apk`، `ashpazyar-release.aab`) و وضعیت امضا باید از همان اجرا درج شود.
+- `versionCode = 9`، `versionName = 1.4.0`، اجرای `46979984450` روی Commit `ca4d0a9`: موفق.
+- هر سه خروجی ساخته شدند: `ashpazyar-debug.apk`، `ashpazyar-release.apk`، `ashpazyar-release.aab` (به‌همراه `chashika-bazaar.bin`)؛ بسته artifact `ashpazyar-build-39` حجمی حدود ۳۲٬۷۵۴٬۴۰۲ بایت دارد.
+- `:app:signReleaseBundle` در لاگ اجرا شده است؛ این نشان می‌دهد Secrets امضا در دسترس بوده، اما امضا با `apksigner` مستقل تأیید نشده و نباید قوی‌تر از این گزارش شود.
+- آیکن‌های جدید (adaptive، monochrome، اسپلش و اعلان) در همین بیلد کامپایل و بسته‌بندی شدند.
