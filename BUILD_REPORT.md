@@ -84,6 +84,21 @@ gh run download 46114927159 -D dist/run46114927159
 - مانیفست به‌روزرسانی هنوز در GitHub Pages منتشر نشده است؛ انتشار فقط پس از وجود خروجی واقعی همان نسخه مجاز است.
 - دانلود و نصب فقط از بازار است؛ در اپ هیچ دانلودر یا نصب‌کننده APK وجود ندارد.
 
+## نسخه ۱٫۵٫۰ — نتیجه CI
+
+- `versionCode = 10`، `versionName = 1.5.0`، اجرای `46990815047` روی Commit `c8bb950`: **موفق** (Job اصلی ۷m29s، Job تست Compose ۴m47s).
+- خروجیها (همه در artifact `ashpazyar-build-41`):
+
+| فایل | حجم (بایت) | SHA-256 |
+|---|---:|---|
+| `ashpazyar-debug.apk` | 24,487,642 | `1730C803B2910956ACEDAC1EFA60B47CA809A889B0427296EDC834706A2B92CE` |
+| `ashpazyar-release.apk` | 6,561,944 | `8FE987BA3BF85C598FCD33C62327C2C3A016DD44AA58E87C62507F98A164D4B9` |
+| `ashpazyar-release.aab` | 9,774,906 | `3E8C0D6DE8976C55FC3B193CA667B1CB6E66245D580E91F712A874BF4CD74409` |
+
+- خروجی بازار: `chashika-bazaar.bin` (236,770 بایت، SHA-256 `DFE5E722A5151EF5462B0BABC1136E60EDF6E208352408C0CB91B285F96D80DA`).
+- **امضا (تأییدشده):** Secrets امضا در لاگ مرحلهٔ signing حاضر بودند، `:app:signReleaseBundle` اجرا شد و `jarsigner -verify` روی AAB خروجی `jar verified` داد. گواهی self-signed است و فاقد timestamp (اعتبار تا ۲۰۵۴). بنابراین برخلاف ۱٫۴٫۰، این بار امضا مستقلاً تأیید شد.
+- ۲۶ عکس جدید و تمامی منابع آیکن درون بستهها قرار گرفتند؛ اندازهٔ APK دیباگ حدود ۳٫۶ مگابایت نسبت به ۱٫۴٫۰ رشد کرد (عکسها + آیکنها).
+
 ## نسخه ۱٫۴٫۰ — نتیجه CI
 
 - `versionCode = 9`، `versionName = 1.4.0`، اجرای `46979984450` روی Commit `ca4d0a9`: موفق.
