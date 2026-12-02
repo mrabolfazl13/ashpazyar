@@ -35,9 +35,12 @@ class FoodPhotoSlotsTest {
     }
 
     @Test
-    fun slotNamesAreUnique() {
-        val all = FoodPhotoSlots.allSlots()
-        assertEquals(all.size, all.toSet().size)
+    fun slotNamesAreUniqueWithinEachKind() {
+        // عکسها میتوانند بین دو نوع ظرف مشترک باشند (مثلاً برنج هم با غذای عمومی)،
+        // ولی نباید درون یک نوع تکرار شوند.
+        for ((kind, list) in FoodPhotoSlots.slots) {
+            assertEquals("duplicate photo slot in $kind", list.size, list.toSet().size)
+        }
     }
 
     @Test
