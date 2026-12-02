@@ -1,13 +1,28 @@
 package ir.ashpazyar.app.ui.components
 
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.ArrowBack
@@ -16,6 +31,7 @@ import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Favorite
 import androidx.compose.material.icons.rounded.FavoriteBorder
+import androidx.compose.material.icons.rounded.Schedule
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -23,12 +39,19 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import ir.ashpazyar.app.core.util.ClockFormat
 import ir.ashpazyar.app.core.util.JalaliCalendar
@@ -36,7 +59,9 @@ import ir.ashpazyar.app.core.util.PersianText
 import ir.ashpazyar.app.domain.model.Difficulty
 import ir.ashpazyar.app.domain.model.Recipe
 import ir.ashpazyar.app.ui.theme.AshpaTheme
+import kotlinx.coroutines.flow.collect
 import java.time.LocalDate
+
 
 @Composable
 fun AshpaBackground(modifier: Modifier = Modifier, content: @Composable BoxScope.() -> Unit) {
@@ -48,19 +73,39 @@ fun AshpaBackground(modifier: Modifier = Modifier, content: @Composable BoxScope
 fun AshpaCard(
     modifier: Modifier = Modifier,
     color: Color? = null,
-    corner: androidx.compose.ui.unit.Dp = 24.dp,
+    corner: Dp = 24.dp,
     onClick: (() -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit
 ) {
     val palette = AshpaTheme.palette
     val shape = RoundedCornerShape(corner)
+    val interaction = remember { MutableInteractionSource() }
+    val pressed by interaction.collectIsPressedAsState()
+    val scale by animateFloatAsState(
+        targetValue = if (pressed) 0.972f else 1f,
+        animationSpec = spring(dampingRatio = 0.72f, stiffness = 720f),
+        label = "cardPress"
+    )
     Surface(
-        modifier = modifier.shadow(12.dp, shape, ambientColor = Color.Black.copy(alpha = 0.06f), spotColor = Color.Black.copy(alpha = 0.08f)),
+        modifier = modifier
+            .graphicsLayer {
+                scaleX = scale
+                scaleY = scale
+            }
+            .shadow(
+                elevation = if (pressed) 4.dp else 12.dp,
+                shape = shape,
+                ambientColor = Color.Black.copy(alpha = 0.06f),
+                spotColor = Color.Black.copy(alpha = 0.10f)
+            )
+            .then(
+                if (onClick != null) {
+                    Modifier.clickable(interactionSource = interaction, indication = null, onClick = onClick)
+                } else Modifier
+            ),
         shape = shape,
         color = color ?: palette.surface,
-        tonalElevation = 0.dp,
-        onClick = onClick ?: {},
-        enabled = onClick != null
+        tonalElevation = 0.dp
     ) {
         Column(content = content)
     }
@@ -253,25 +298,37 @@ fun Pill(
     onClick: (() -> Unit)? = null
 ) {
     val palette = AshpaTheme.palette
+    val background by animateColorAsState(
+        targetValue = if (selected) palette.forest else palette.surface,
+        label = "pillBackground"
+    )
+    val contentColor by animateColorAsState(
+        targetValue = if (selected) {
+            if (palette.isDark) Color(0xFF102018) else Color(0xFFFFFBF2)
+        } else palette.muted,
+        label = "pillContent"
+    )
     Row(
         modifier = modifier
             .clip(RoundedCornerShape(50))
-            .background(if (selected) palette.forest else palette.surface)
+            .background(background)
+            .then(
+                if (!selected) {
+                    Modifier.border(1.dp, palette.line.copy(alpha = 0.7f), RoundedCornerShape(50))
+                } else Modifier
+            )
             .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier)
             .padding(horizontal = 14.dp, vertical = 9.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        val color = if (selected) {
-            if (palette.isDark) Color(0xFF102018) else Color(0xFFFFFBF2)
-        } else palette.muted
         if (leading != null) {
-            Icon(leading, contentDescription = null, tint = color, modifier = Modifier.size(15.dp))
+            Icon(leading, contentDescription = null, tint = contentColor, modifier = Modifier.size(15.dp))
             Spacer(Modifier.width(6.dp))
         }
         Text(
             text = text,
             style = MaterialTheme.typography.labelMedium,
-            color = color,
+            color = contentColor,
             maxLines = 1
         )
     }
@@ -345,16 +402,61 @@ fun AshpaSearchField(
     value: String,
     onValueChange: (String) -> Unit,
     placeholder: String,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    focusRequester: androidx.compose.ui.focus.FocusRequester? = null
 ) {
-    AshpaTextField(
-        value = value,
-        onValueChange = onValueChange,
-        label = "",
-        placeholder = placeholder,
-        leadingIcon = Icons.Rounded.Search,
+    val palette = AshpaTheme.palette
+    Row(
         modifier = modifier
-    )
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(18.dp))
+            .background(palette.surface)
+            .border(1.dp, palette.line.copy(alpha = 0.65f), RoundedCornerShape(18.dp))
+            .padding(horizontal = 14.dp, vertical = 13.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Icon(Icons.Rounded.Search, contentDescription = null, tint = palette.muted, modifier = Modifier.size(19.dp))
+        Spacer(Modifier.width(9.dp))
+        Box(modifier = Modifier.weight(1f)) {
+            if (value.isEmpty()) {
+                Text(
+                    text = placeholder,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = palette.muted.copy(alpha = 0.85f),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
+            BasicTextField(
+                value = value,
+                onValueChange = onValueChange,
+                singleLine = true,
+                textStyle = MaterialTheme.typography.bodyMedium.copy(color = palette.ink),
+                cursorBrush = SolidColor(palette.terracotta),
+                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .then(
+                        if (focusRequester != null) {
+                            Modifier.focusRequester(focusRequester)
+                        } else Modifier
+                    )
+            )
+        }
+        if (value.isNotEmpty()) {
+            Spacer(Modifier.width(8.dp))
+            Box(
+                modifier = Modifier
+                    .size(22.dp)
+                    .clip(CircleShape)
+                    .background(palette.surfaceHigh)
+                    .clickable { onValueChange("") },
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(Icons.Rounded.Close, contentDescription = "پاک کردن", tint = palette.muted, modifier = Modifier.size(13.dp))
+            }
+        }
+    }
 }
 
 @Composable
@@ -368,51 +470,78 @@ fun RecipeCard(
 ) {
     val palette = AshpaTheme.palette
     AshpaCard(modifier = modifier.fillMaxWidth(), onClick = onClick) {
-        Row(modifier = Modifier.padding(10.dp), verticalAlignment = Alignment.CenterVertically) {
-            FoodArt(
-                style = recipe.heroStyle,
-                seed = recipe.id.hashCode(),
-                modifier = Modifier.size(width = 112.dp, height = 124.dp),
-                corner = 18.dp
-            )
-            Spacer(Modifier.width(14.dp))
-            Column(modifier = Modifier.weight(1f).padding(vertical = 4.dp)) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(
-                        recipe.title,
-                        style = MaterialTheme.typography.titleMedium,
-                        color = palette.ink,
-                        maxLines = 2,
-                        overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.weight(1f)
+        Row(modifier = Modifier.padding(9.dp), verticalAlignment = Alignment.CenterVertically) {
+            Box(modifier = Modifier.size(width = 118.dp, height = 132.dp)) {
+                FoodArt(recipe = recipe, modifier = Modifier.fillMaxSize(), corner = 20.dp)
+                Box(
+                    modifier = Modifier
+                        .align(Alignment.BottomCenter)
+                        .fillMaxWidth()
+                        .height(50.dp)
+                        .clip(RoundedCornerShape(bottomStart = 20.dp, bottomEnd = 20.dp))
+                        .background(Brush.verticalGradient(listOf(Color.Transparent, Color(0x99000000))))
+                )
+                Row(
+                    modifier = Modifier
+                        .align(Alignment.BottomStart)
+                        .padding(start = 9.dp, bottom = 8.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Icon(
+                        Icons.Rounded.Schedule,
+                        contentDescription = null,
+                        tint = Color(0xFFF3E8D4),
+                        modifier = Modifier.size(12.dp)
                     )
-                    if (onFavoriteClick != null) {
-                        IconButton(onClick = onFavoriteClick, modifier = Modifier.size(34.dp)) {
-                            Icon(
-                                if (isFavorite) Icons.Rounded.Favorite else Icons.Rounded.FavoriteBorder,
-                                contentDescription = if (isFavorite) "حذف از محبوب‌ها" else "افزودن به محبوب‌ها",
-                                tint = if (isFavorite) palette.terracotta else palette.muted,
-                                modifier = Modifier.size(20.dp)
-                            )
-                        }
-                    }
-                }
-                Spacer(Modifier.height(4.dp))
-                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Spacer(Modifier.width(4.dp))
                     Text(
                         ClockFormat.duration(recipe.totalMinutes),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = palette.muted
-                    )
-                    Text(" • ", color = palette.muted)
-                    Text(
-                        recipe.difficulty.label,
-                        style = MaterialTheme.typography.bodySmall,
-                        color = palette.muted
+                        style = MaterialTheme.typography.labelSmall,
+                        color = Color(0xFFFBF4E6),
+                        maxLines = 1
                     )
                 }
-                Spacer(Modifier.height(8.dp))
-                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                if (onFavoriteClick != null) {
+                    Box(
+                        modifier = Modifier
+                            .align(Alignment.TopEnd)
+                            .padding(6.dp)
+                            .size(30.dp)
+                            .clip(CircleShape)
+                            .background(if (isFavorite) palette.surface else palette.surface.copy(alpha = 0.82f))
+                            .clickable(onClick = onFavoriteClick),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Icon(
+                            imageVector = if (isFavorite) Icons.Rounded.Favorite else Icons.Rounded.FavoriteBorder,
+                            contentDescription = if (isFavorite) "حذف از محبوب‌ها" else "افزودن به محبوب‌ها",
+                            tint = if (isFavorite) palette.terracotta else palette.muted,
+                            modifier = Modifier.size(16.dp)
+                        )
+                    }
+                }
+            }
+            Spacer(Modifier.width(13.dp))
+            Column(modifier = Modifier.weight(1f).padding(vertical = 3.dp)) {
+                Text(
+                    recipe.title,
+                    style = MaterialTheme.typography.titleMedium,
+                    color = palette.ink,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis
+                )
+                Spacer(Modifier.height(5.dp))
+                Text(
+                    recipe.difficulty.label + " • " + PersianText.faDigits(recipe.servings.toString()) + " نفر",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = palette.muted,
+                    maxLines = 1
+                )
+                Spacer(Modifier.height(9.dp))
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
                     recipe.tags.take(if (recipe.steps.isEmpty()) 1 else 2).forEach { TagChip(it) }
                     if (recipe.steps.isEmpty()) TagChip("بدون مراحل")
                     if (matchPercent != null) {
@@ -423,7 +552,8 @@ fun RecipeCard(
                             modifier = Modifier
                                 .clip(RoundedCornerShape(8.dp))
                                 .background(if (matchPercent >= 100) palette.sageSoft else palette.peach.copy(alpha = 0.35f))
-                                .padding(horizontal = 8.dp, vertical = 4.dp)
+                                .padding(horizontal = 8.dp, vertical = 4.dp),
+                            maxLines = 1
                         )
                     }
                 }
@@ -442,47 +572,68 @@ fun CompactRecipeCard(
     val palette = AshpaTheme.palette
     Column(
         modifier = modifier
-            .width(224.dp)
+            .width(212.dp)
             .clip(RoundedCornerShape(24.dp))
-            .background(palette.surface)
             .clickable(onClick = onClick)
     ) {
         Box {
             FoodArt(
-                style = recipe.heroStyle,
-                seed = recipe.id.hashCode(),
-                modifier = Modifier.fillMaxWidth().height(142.dp),
+                recipe = recipe,
+                modifier = Modifier.fillMaxWidth().height(150.dp),
                 corner = 24.dp
             )
+            Row(
+                modifier = Modifier
+                    .align(Alignment.BottomStart)
+                    .padding(9.dp)
+                    .clip(RoundedCornerShape(50))
+                    .background(Color(0xCC14271D))
+                    .padding(horizontal = 8.dp, vertical = 5.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Icon(
+                    Icons.Rounded.Schedule,
+                    contentDescription = null,
+                    tint = Color(0xFFF3E8D4),
+                    modifier = Modifier.size(11.dp)
+                )
+                Spacer(Modifier.width(4.dp))
+                Text(
+                    ClockFormat.duration(recipe.totalMinutes),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = Color(0xFFFBF4E6),
+                    maxLines = 1
+                )
+            }
             if (isFavorite) {
                 Box(
                     modifier = Modifier
                         .align(Alignment.TopStart)
-                        .padding(10.dp)
+                        .padding(9.dp)
                         .size(30.dp)
                         .clip(CircleShape)
-                        .background(palette.surface.copy(alpha = 0.9f)),
+                        .background(palette.surface.copy(alpha = 0.92f)),
                     contentAlignment = Alignment.Center
                 ) {
-                    Icon(Icons.Rounded.Favorite, null, tint = palette.terracotta, modifier = Modifier.size(16.dp))
+                    Icon(Icons.Rounded.Favorite, contentDescription = null, tint = palette.terracotta, modifier = Modifier.size(16.dp))
                 }
             }
         }
-        Column(Modifier.padding(13.dp)) {
-            Text(
-                recipe.title,
-                style = MaterialTheme.typography.titleMedium,
-                color = palette.ink,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
-            )
-            Spacer(Modifier.height(4.dp))
-            Text(
-                ClockFormat.duration(recipe.totalMinutes) + " • " + recipe.difficulty.label,
-                style = MaterialTheme.typography.bodySmall,
-                color = palette.muted
-            )
-        }
+        Spacer(Modifier.height(9.dp))
+        Text(
+            recipe.title,
+            style = MaterialTheme.typography.titleMedium,
+            color = palette.ink,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis
+        )
+        Spacer(Modifier.height(2.dp))
+        Text(
+            recipe.difficulty.label + " • " + PersianText.faDigits(recipe.servings.toString()) + " نفر",
+            style = MaterialTheme.typography.bodySmall,
+            color = palette.muted,
+            maxLines = 1
+        )
     }
 }
 
@@ -797,3 +948,92 @@ fun InlineNotice(text: String, modifier: Modifier = Modifier, tone: String = "sa
             .padding(horizontal = 14.dp, vertical = 11.dp)
     )
 }
+
+/** بلوک بارگذاری با درخشش نرم؛ جای اسکلت کارت‌ها استفاده می‌شود. */
+@Composable
+fun ShimmerBox(modifier: Modifier = Modifier, corner: Dp = 14.dp) {
+    val palette = AshpaTheme.palette
+    val transition = rememberInfiniteTransition(label = "shimmer")
+    val shift by transition.animateFloat(
+        initialValue = -1f,
+        targetValue = 2f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(durationMillis = 1500, easing = LinearEasing),
+            repeatMode = RepeatMode.Restart
+        ),
+        label = "shimmerShift"
+    )
+    Box(
+        modifier = modifier
+            .clip(RoundedCornerShape(corner))
+            .background(
+                Brush.linearGradient(
+                    colors = listOf(palette.surfaceHigh, palette.surface, palette.surfaceHigh),
+                    start = Offset(shift * 520f, 0f),
+                    end = Offset(shift * 520f + 360f, 360f)
+                )
+            )
+    )
+}
+
+@Composable
+fun SkeletonRecipeCard(modifier: Modifier = Modifier) {
+    val palette = AshpaTheme.palette
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(24.dp))
+            .background(palette.surface)
+            .padding(9.dp)
+    ) {
+        ShimmerBox(Modifier.size(width = 118.dp, height = 132.dp), corner = 20.dp)
+        Spacer(Modifier.width(13.dp))
+        Column(modifier = Modifier.weight(1f).padding(vertical = 8.dp)) {
+            ShimmerBox(Modifier.fillMaxWidth(0.78f).height(16.dp), corner = 8.dp)
+            Spacer(Modifier.height(10.dp))
+            ShimmerBox(Modifier.fillMaxWidth(0.45f).height(12.dp), corner = 6.dp)
+            Spacer(Modifier.height(16.dp))
+            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                ShimmerBox(Modifier.width(56.dp).height(20.dp), corner = 8.dp)
+                ShimmerBox(Modifier.width(44.dp).height(20.dp), corner = 8.dp)
+            }
+        }
+    }
+}
+
+/** با نزدیک‌شدن فهرست به انتها، صفحه بعدی نتایج درخواست می‌شود. */
+@Composable
+fun InfiniteScrollTrigger(
+    listState: LazyListState,
+    itemCount: Int,
+    onLoadMore: () -> Unit
+) {
+    LaunchedEffect(listState, itemCount) {
+        snapshotFlow { listState.layoutInfo.visibleItemsInfo.lastOrNull()?.index ?: -1 }
+            .collect { lastVisible ->
+                if (itemCount > 0 && lastVisible >= itemCount - 3) onLoadMore()
+            }
+    }
+}
+
+/** نشان گرد با پس‌زمینه ملایم؛ برای آمار و میان‌برهای صفحه خانه. */
+@Composable
+fun SoftIconBadge(
+    icon: ImageVector,
+    modifier: Modifier = Modifier,
+    tint: Color? = null,
+    background: Color? = null,
+    size: Dp = 38.dp
+) {
+    val palette = AshpaTheme.palette
+    Box(
+        modifier = modifier
+            .size(size)
+            .clip(RoundedCornerShape(size / 2.8f))
+            .background(background ?: palette.sageSoft),
+        contentAlignment = Alignment.Center
+    ) {
+        Icon(icon, contentDescription = null, tint = tint ?: palette.forest, modifier = Modifier.size(size * 0.48f))
+    }
+}
+

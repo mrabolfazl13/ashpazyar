@@ -9,13 +9,16 @@ import ir.ashpazyar.app.data.toDomain
 import ir.ashpazyar.app.data.toListParts
 import ir.ashpazyar.app.data.toStoredList
 import ir.ashpazyar.app.domain.engine.IngredientMatcher
+import ir.ashpazyar.app.domain.engine.RecipeCatalog
 import ir.ashpazyar.app.domain.engine.RecipeFilter
 import ir.ashpazyar.app.domain.engine.RecipeFilterState
 import ir.ashpazyar.app.domain.engine.SubstituteRule
 import ir.ashpazyar.app.domain.model.*
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import java.util.UUID
 import javax.inject.Inject
@@ -43,6 +46,13 @@ class RecipeRepository @Inject constructor(
     }
 
     val favorites: Flow<Set<String>> = favoriteDao.observeIds().map { it.toSet() }
+
+    /**
+     * کاتالوگ آماده جست‌وجو؛ ایندکس متن هر دستور یک‌بار در پس‌زمینه ساخته می‌شود.
+     */
+    val catalog: Flow<RecipeCatalog> = recipes
+        .map { list -> RecipeCatalog.build(list) }
+        .flowOn(Dispatchers.Default)
 
     val categories: Flow<List<Category>> = database.categoryDao().observeAll().map { list -> list.map { it.toDomain() } }
 

@@ -1,8 +1,11 @@
 package ir.ashpazyar.app.ui.navigation
 
 import androidx.compose.animation.animateColorAsState
-import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -20,8 +23,11 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import ir.ashpazyar.app.ui.theme.AshpaTheme
 
@@ -38,6 +44,7 @@ private val items = listOf(
 @Composable
 fun AshpaBottomBar(currentRoute: String?, onNavigate: (String) -> Unit) {
     val palette = AshpaTheme.palette
+    val shape = RoundedCornerShape(26.dp)
     Box(
         modifier = Modifier
             .fillMaxWidth()
@@ -47,8 +54,15 @@ fun AshpaBottomBar(currentRoute: String?, onNavigate: (String) -> Unit) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .clip(RoundedCornerShape(26.dp))
+                .shadow(
+                    elevation = 16.dp,
+                    shape = shape,
+                    ambientColor = Color.Black.copy(alpha = 0.08f),
+                    spotColor = Color.Black.copy(alpha = 0.12f)
+                )
+                .clip(shape)
                 .background(palette.surface)
+                .border(1.dp, palette.line.copy(alpha = 0.55f), shape)
                 .padding(horizontal = 6.dp, vertical = 7.dp),
             horizontalArrangement = Arrangement.SpaceEvenly,
             verticalAlignment = Alignment.CenterVertically
@@ -56,10 +70,14 @@ fun AshpaBottomBar(currentRoute: String?, onNavigate: (String) -> Unit) {
             items.forEach { item ->
                 val selected = currentRoute == item.route
                 val tint by animateColorAsState(
-                    if (selected) palette.forest else palette.muted,
-                    label = "tint"
+                    targetValue = if (selected) palette.forest else palette.muted,
+                    label = "navTint"
                 )
-                val padding by animateDpAsState(if (selected) 10.dp else 7.dp, label = "pad")
+                val iconScale by animateFloatAsState(
+                    targetValue = if (selected) 1.12f else 1f,
+                    animationSpec = spring(dampingRatio = 0.6f, stiffness = Spring.StiffnessMediumLow),
+                    label = "navScale"
+                )
                 Column(
                     modifier = Modifier
                         .weight(1f)
@@ -69,13 +87,24 @@ fun AshpaBottomBar(currentRoute: String?, onNavigate: (String) -> Unit) {
                         .padding(vertical = 7.dp),
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
-                    Icon(item.icon, contentDescription = item.label, tint = tint, modifier = Modifier.size(23.dp))
+                    Icon(
+                        imageVector = item.icon,
+                        contentDescription = item.label,
+                        tint = tint,
+                        modifier = Modifier
+                            .size(22.dp)
+                            .graphicsLayer {
+                                scaleX = iconScale
+                                scaleY = iconScale
+                            }
+                    )
                     Spacer(Modifier.height(3.dp))
                     Text(
                         item.label,
                         style = MaterialTheme.typography.labelSmall,
                         color = tint,
-                        maxLines = 1
+                        maxLines = 1,
+                        fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium
                     )
                 }
             }

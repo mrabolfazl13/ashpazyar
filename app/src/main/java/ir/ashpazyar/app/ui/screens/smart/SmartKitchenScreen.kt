@@ -168,7 +168,7 @@ private fun MatchCard(
     val recipe = match.recipe
     AshpaCard(modifier = modifier.fillMaxWidth(), onClick = onOpen) {
         Row(Modifier.padding(11.dp)) {
-            FoodArt(recipe.heroStyle, recipe.id.hashCode(), Modifier.size(width = 104.dp, height = 126.dp), corner = 17.dp)
+            FoodArt(recipe = recipe, modifier = Modifier.size(width = 104.dp, height = 126.dp), corner = 17.dp)
             Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {

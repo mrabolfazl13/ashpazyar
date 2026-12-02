@@ -1,29 +1,22 @@
 package ir.ashpazyar.app.ui.screens.recipes
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.KeyboardActions
-import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.ArrowForward
 import androidx.compose.material.icons.rounded.Search
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.platform.LocalSoftwareKeyboardController
-import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -40,36 +33,31 @@ fun SearchScreen(
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val palette = AshpaTheme.palette
     val focusRequester = remember { FocusRequester() }
-    val keyboard = LocalSoftwareKeyboardController.current
+    val listState = rememberLazyListState()
     LaunchedEffect(Unit) { runCatching { focusRequester.requestFocus() } }
+
+    val showingSuggestions = state.query.isBlank() && !state.quickOnly && !state.vegetarianOnly
+    InfiniteScrollTrigger(
+        listState = listState,
+        itemCount = if (showingSuggestions) 0 else state.results.size,
+        onLoadMore = viewModel::loadMore
+    )
 
     Column(Modifier.fillMaxSize().statusBarsPadding()) {
         Row(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp),
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 10.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            IconButton(onClick = onBack) {
-                Icon(Icons.Rounded.ArrowForward, "بازگشت", tint = palette.ink)
+            AshpaIconButton(onClick = onBack) {
+                Icon(Icons.Rounded.ArrowForward, contentDescription = "بازگشت", tint = palette.ink)
             }
-            OutlinedTextField(
+            Spacer(Modifier.width(10.dp))
+            AshpaSearchField(
                 value = state.query,
                 onValueChange = viewModel::setQuery,
-                placeholder = { Text("چه چیزی می‌خواهید بپزید؟", color = palette.muted) },
-                leadingIcon = { Icon(Icons.Rounded.Search, null, tint = palette.muted) },
-                modifier = Modifier.weight(1f).focusRequester(focusRequester),
-                shape = RoundedCornerShape(16.dp),
-                singleLine = true,
-                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-                keyboardActions = KeyboardActions(onSearch = { keyboard?.hide() }),
-                colors = OutlinedTextFieldDefaults.colors(
-                    focusedContainerColor = palette.surface,
-                    unfocusedContainerColor = palette.surface,
-                    focusedBorderColor = palette.forest,
-                    unfocusedBorderColor = palette.line,
-                    focusedTextColor = palette.ink,
-                    unfocusedTextColor = palette.ink,
-                    cursorColor = palette.terracotta
-                )
+                placeholder = "چه چیزی می‌خواهید بپزید؟",
+                modifier = Modifier.weight(1f),
+                focusRequester = focusRequester
             )
         }
         LazyRow(
@@ -81,14 +69,28 @@ fun SearchScreen(
             item { Pill("ایرانی", onClick = { viewModel.setQuery("ایرانی") }) }
             item { Pill("شام", onClick = { viewModel.setQuery("شام") }) }
             item { Pill("صبحانه", onClick = { viewModel.setQuery("صبحانه") }) }
+            item { Pill("دسر", onClick = { viewModel.setQuery("دسر") }) }
         }
-        Spacer(Modifier.height(8.dp))
-        if (state.query.isBlank() && !state.quickOnly && !state.vegetarianOnly) {
-            LazyColumn(contentPadding = PaddingValues(bottom = 24.dp)) {
+        Spacer(Modifier.height(10.dp))
+
+        LazyColumn(
+            state = listState,
+            modifier = Modifier.fillMaxSize(),
+            contentPadding = PaddingValues(bottom = 28.dp)
+        ) {
+            if (showingSuggestions) {
                 item {
-                    Column(Modifier.padding(horizontal = 20.dp, vertical = 14.dp)) {
-                        Text("پیشنهادهای پرطرفدار", style = MaterialTheme.typography.titleMedium, color = palette.ink)
-                        Text("اگر مطمئن نیستید از کجا شروع کنید", style = MaterialTheme.typography.bodySmall, color = palette.muted)
+                    Column(Modifier.padding(horizontal = 20.dp, vertical = 8.dp)) {
+                        Text(
+                            "پیشنهادهای پرطرفدار",
+                            style = MaterialTheme.typography.titleMedium,
+                            color = palette.ink
+                        )
+                        Text(
+                            "اگر مطمئن نیستید از کجا شروع کنید",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = palette.muted
+                        )
                     }
                 }
                 items(state.suggestions, key = { it.id }) { recipe ->
@@ -97,28 +99,45 @@ fun SearchScreen(
                         isFavorite = recipe.id in state.favorites,
                         onClick = { onOpenRecipe(recipe.id) },
                         onFavoriteClick = { viewModel.toggleFavorite(recipe.id) },
-                        modifier = Modifier.padding(horizontal = 20.dp, vertical = 6.dp)
+                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp)
                     )
                 }
-            }
-        } else {
-            Row(Modifier.padding(horizontal = 20.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    if (state.results.isEmpty()) "نتیجه‌ای پیدا نشد" else PersianText.faDigits(state.results.size.toString()) + " نتیجه",
-                    style = MaterialTheme.typography.labelMedium,
-                    color = palette.muted
-                )
-                Spacer(Modifier.weight(1f))
-                if (state.query.isNotBlank()) {
-                    Text(
-                        "جست‌وجو در " + PersianText.faDigits(state.totalSearched.toString()) + " دستور",
-                        style = MaterialTheme.typography.labelSmall,
-                        color = palette.terracotta
-                    )
+            } else {
+                item {
+                    Row(
+                        modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 6.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        if (state.searching) {
+                            CircularProgressIndicator(
+                                modifier = Modifier.size(13.dp),
+                                strokeWidth = 1.6.dp,
+                                color = palette.terracotta
+                            )
+                            Spacer(Modifier.width(7.dp))
+                        }
+                        Text(
+                            if (state.totalMatches == 0) "نتیجه‌ای پیدا نشد"
+                            else PersianText.faDigits(state.totalMatches.toString()) + " نتیجه",
+                            style = MaterialTheme.typography.labelMedium,
+                            color = palette.muted,
+                            fontWeight = FontWeight.SemiBold
+                        )
+                        Spacer(Modifier.weight(1f))
+                        Text(
+                            "از " + PersianText.faDigits(state.totalSearched.toString()) + " دستور",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = palette.terracotta
+                        )
+                    }
                 }
-            }
-            LazyColumn(contentPadding = PaddingValues(bottom = 24.dp)) {
-                if (state.results.isEmpty()) {
+                if (state.results.isEmpty() && state.searching) {
+                    items(count = 4) { index ->
+                        SkeletonRecipeCard(
+                            modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp)
+                        )
+                    }
+                } else if (state.results.isEmpty()) {
                     item {
                         EmptyState(
                             title = "چیزی پیدا نشد",
@@ -133,8 +152,15 @@ fun SearchScreen(
                             isFavorite = recipe.id in state.favorites,
                             onClick = { onOpenRecipe(recipe.id) },
                             onFavoriteClick = { viewModel.toggleFavorite(recipe.id) },
-                            modifier = Modifier.padding(horizontal = 20.dp, vertical = 6.dp)
+                            modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp)
                         )
+                    }
+                    if (state.canLoadMore) {
+                        item {
+                            SkeletonRecipeCard(
+                                modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp)
+                            )
+                        }
                     }
                 }
             }

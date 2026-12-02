@@ -220,7 +220,7 @@ private fun DayProposal(day: Long, meals: List<ProposedMeal>) {
                         color = palette.terracotta,
                         modifier = Modifier.width(52.dp)
                     )
-                    FoodArt(meal.recipe.heroStyle, meal.recipe.id.hashCode(), Modifier.size(42.dp), corner = 11.dp)
+                    FoodArt(recipe = meal.recipe, modifier = Modifier.size(42.dp), corner = 11.dp)
                     Spacer(Modifier.width(9.dp))
                     Column(Modifier.weight(1f)) {
                         Text(meal.recipe.title, style = MaterialTheme.typography.titleSmall, color = palette.ink)

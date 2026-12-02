@@ -89,8 +89,7 @@ fun RecipeDetailScreen(
                 item {
                     Box(Modifier.fillMaxWidth().height(330.dp)) {
                         FoodArt(
-                            style = recipe.heroStyle,
-                            seed = recipe.id.hashCode(),
+                            recipe = recipe,
                             modifier = Modifier.fillMaxSize(),
                             corner = 0.dp
                         )

@@ -242,7 +242,12 @@ private fun MealSlot(
                     Text("افزودن وعده", style = MaterialTheme.typography.bodyMedium, color = palette.muted)
                 }
             } else {
-                FoodArt(entry.recipe?.heroStyle ?: "CREAM", entry.title.hashCode(), Modifier.size(58.dp), corner = 14.dp)
+                val heroRecipe = entry.recipe
+                if (heroRecipe != null) {
+                    FoodArt(recipe = heroRecipe, modifier = Modifier.size(58.dp), corner = 14.dp)
+                } else {
+                    FoodArt("CREAM", entry.title.hashCode(), Modifier.size(58.dp), corner = 14.dp)
+                }
                 Spacer(Modifier.width(10.dp))
                 Column(
                     Modifier.weight(1f).clickable(onClick = onOpen)
@@ -306,7 +311,7 @@ private fun MealPickerSheet(
                         modifier = Modifier.fillMaxWidth().clickable { onPick(recipe) }.padding(vertical = 9.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        FoodArt(recipe.heroStyle, recipe.id.hashCode(), Modifier.size(44.dp), corner = 11.dp)
+                        FoodArt(recipe = recipe, modifier = Modifier.size(44.dp), corner = 11.dp)
                         Spacer(Modifier.width(9.dp))
                         Column(Modifier.weight(1f)) {
                             Text(recipe.title, style = MaterialTheme.typography.titleSmall, color = palette.ink, maxLines = 1, overflow = TextOverflow.Ellipsis)

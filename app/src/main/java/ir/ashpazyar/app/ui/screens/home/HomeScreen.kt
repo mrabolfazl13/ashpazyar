@@ -5,7 +5,9 @@ import android.content.pm.PackageManager
 import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -22,15 +24,19 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import ir.ashpazyar.app.R
 import ir.ashpazyar.app.core.util.ClockFormat
 import ir.ashpazyar.app.core.util.JalaliCalendar
 import ir.ashpazyar.app.core.util.PersianText
@@ -77,12 +83,24 @@ fun HomeScreen(
                 Spacer(Modifier.height(10.dp))
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Box(
-                        modifier = Modifier.size(42.dp).clip(RoundedCornerShape(14.dp)).background(palette.forest),
+                        modifier = Modifier
+                            .size(44.dp)
+                            .clip(RoundedCornerShape(15.dp))
+                            .background(Brush.linearGradient(listOf(Color(0xFF2C5B42), Color(0xFF0F2116)))),
                         contentAlignment = Alignment.Center
                     ) {
-                        Text("ق", style = MaterialTheme.typography.headlineMedium, color = palette.peach)
+                        Image(
+                            painter = painterResource(R.drawable.ic_launcher_foreground),
+                            contentDescription = null,
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .graphicsLayer {
+                                    scaleX = 1.5f
+                                    scaleY = 1.5f
+                                }
+                        )
                     }
-                    Spacer(Modifier.width(10.dp))
+                    Spacer(Modifier.width(11.dp))
                     Column(modifier = Modifier.weight(1f)) {
                         Text("چاشیکا", style = MaterialTheme.typography.titleLarge, color = palette.ink)
                         Text("همراه روزهای آشپزی شما", style = MaterialTheme.typography.bodySmall, color = palette.muted)
@@ -111,13 +129,35 @@ fun HomeScreen(
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(18.dp))
                         .background(palette.surface)
+                        .border(1.dp, palette.line.copy(alpha = 0.6f), RoundedCornerShape(18.dp))
                         .clickable(onClick = onOpenSearch)
-                        .padding(horizontal = 16.dp, vertical = 15.dp),
+                        .padding(start = 16.dp, end = 10.dp, top = 11.dp, bottom = 11.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Icon(Icons.Rounded.Search, null, tint = palette.muted, modifier = Modifier.size(21.dp))
                     Spacer(Modifier.width(10.dp))
-                    Text("جست‌وجوی دستور، ماده اولیه، طعم…", style = MaterialTheme.typography.bodyMedium, color = palette.muted)
+                    Text(
+                        "جست‌وجوی دستور، ماده اولیه، طعم…",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = palette.muted,
+                        modifier = Modifier.weight(1f),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                    Box(
+                        modifier = Modifier
+                            .size(32.dp)
+                            .clip(RoundedCornerShape(11.dp))
+                            .background(palette.sageSoft),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Icon(
+                            Icons.Rounded.Tune,
+                            contentDescription = null,
+                            tint = palette.forest,
+                            modifier = Modifier.size(16.dp)
+                        )
+                    }
                 }
                 if (!notificationsGranted && Build.VERSION.SDK_INT >= 33) {
                     Spacer(Modifier.height(12.dp))
@@ -225,8 +265,7 @@ fun HomeScreen(
                                     .clickable { onOpenRecipe(recipe.id) }
                             ) {
                                 FoodArt(
-                                    style = recipe.heroStyle,
-                                    seed = recipe.id.hashCode(),
+                                    recipe = recipe,
                                     modifier = Modifier.fillMaxWidth().height(92.dp),
                                     corner = 20.dp
                                 )
@@ -320,8 +359,13 @@ private fun HomeStat(label: String, value: Int, icon: androidx.compose.ui.graphi
             .background(palette.surface)
             .padding(horizontal = 12.dp, vertical = 12.dp)
     ) {
-        Icon(icon, null, tint = if (warning) palette.terracotta else palette.sage, modifier = Modifier.size(18.dp))
-        Spacer(Modifier.height(9.dp))
+        SoftIconBadge(
+            icon = icon,
+            size = 30.dp,
+            tint = if (warning) palette.terracotta else palette.forest,
+            background = if (warning) palette.peach.copy(alpha = 0.35f) else palette.sageSoft
+        )
+        Spacer(Modifier.height(10.dp))
         Text(
             PersianText.faDigits(value.toString()),
             style = MaterialTheme.typography.headlineSmall,
@@ -343,7 +387,7 @@ private fun FeaturedRecommendation(recommendation: Recommendation, isFavorite: B
             .clip(RoundedCornerShape(28.dp))
             .clickable(onClick = onOpen)
     ) {
-        FoodArt(style = recipe.heroStyle, seed = recipe.id.hashCode(), modifier = Modifier.fillMaxSize(), corner = 28.dp)
+        FoodArt(recipe = recipe, modifier = Modifier.fillMaxSize(), corner = 28.dp)
         Box(
             modifier = Modifier
                 .fillMaxSize()
@@ -423,7 +467,7 @@ private fun TodayMealRow(meal: ir.ashpazyar.app.domain.model.MealPlanEntry, onCl
         verticalAlignment = Alignment.CenterVertically
     ) {
         meal.recipe?.let {
-            FoodArt(it.heroStyle, it.id.hashCode(), Modifier.size(58.dp), corner = 14.dp)
+            FoodArt(recipe = it, modifier = Modifier.size(58.dp), corner = 14.dp)
         } ?: Box(Modifier.size(58.dp).clip(RoundedCornerShape(14.dp)).background(palette.sageSoft), contentAlignment = Alignment.Center) {
             Icon(Icons.Rounded.Restaurant, null, tint = palette.forest)
         }

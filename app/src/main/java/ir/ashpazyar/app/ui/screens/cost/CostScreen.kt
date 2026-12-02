@@ -177,7 +177,7 @@ private fun RecipePickerButton(recipe: Recipe?, onClick: () -> Unit) {
         verticalAlignment = Alignment.CenterVertically
     ) {
         if (recipe != null) {
-            FoodArt(recipe.heroStyle, recipe.id.hashCode(), Modifier.size(50.dp), corner = 13.dp)
+            FoodArt(recipe = recipe, modifier = Modifier.size(50.dp), corner = 13.dp)
             Spacer(Modifier.width(10.dp))
             Column(Modifier.weight(1f)) {
                 Text(recipe.title, style = MaterialTheme.typography.titleSmall, color = palette.ink)
@@ -292,7 +292,7 @@ private fun RecipePickerSheet(recipes: List<Recipe>, onDismiss: () -> Unit, onPi
                         modifier = Modifier.fillMaxWidth().clickable { onPick(recipe) }.padding(vertical = 9.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        FoodArt(recipe.heroStyle, recipe.id.hashCode(), Modifier.size(42.dp), corner = 11.dp)
+                        FoodArt(recipe = recipe, modifier = Modifier.size(42.dp), corner = 11.dp)
                         Spacer(Modifier.width(9.dp))
                         Column(Modifier.weight(1f)) {
                             Text(recipe.title, style = MaterialTheme.typography.titleSmall, color = palette.ink, maxLines = 1, overflow = TextOverflow.Ellipsis)

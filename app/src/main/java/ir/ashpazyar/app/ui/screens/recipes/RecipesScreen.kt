@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Close
@@ -34,11 +35,18 @@ fun RecipesScreen(
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val palette = AshpaTheme.palette
+    val listState = rememberLazyListState()
     LaunchedEffect(initialCategoryId) {
         if (initialCategoryId != null) viewModel.setCategory(initialCategoryId)
     }
+    InfiniteScrollTrigger(
+        listState = listState,
+        itemCount = state.recipes.size,
+        onLoadMore = viewModel::loadMore
+    )
 
     LazyColumn(
+        state = listState,
         modifier = Modifier.fillMaxSize(),
         contentPadding = PaddingValues(bottom = 28.dp)
     ) {
@@ -114,7 +122,7 @@ fun RecipesScreen(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    PersianText.faDigits(state.recipes.size.toString()) + " دستور",
+                    PersianText.faDigits(state.total.toString()) + " دستور",
                     style = MaterialTheme.typography.labelMedium,
                     color = palette.muted
                 )
@@ -126,7 +134,11 @@ fun RecipesScreen(
                 )
             }
         }
-        if (state.recipes.isEmpty() && !state.loading) {
+        if (state.loading) {
+            items(count = 5) {
+                SkeletonRecipeCard(modifier = Modifier.padding(horizontal = 20.dp, vertical = 6.dp))
+            }
+        } else if (state.recipes.isEmpty()) {
             item {
                 EmptyState(
                     title = "دستوری پیدا نشد",
@@ -145,6 +157,11 @@ fun RecipesScreen(
                     onFavoriteClick = { viewModel.toggleFavorite(recipe.id) },
                     modifier = Modifier.padding(horizontal = 20.dp, vertical = 6.dp)
                 )
+            }
+            if (state.canLoadMore) {
+                item {
+                    SkeletonRecipeCard(modifier = Modifier.padding(horizontal = 20.dp, vertical = 6.dp))
+                }
             }
         }
     }
