@@ -34,8 +34,8 @@ android {
         applicationId = "ir.chashika.app"
         minSdk = 26
         targetSdk = 35
-        versionCode = 9
-        versionName = "1.4.0"
+        versionCode = 10
+        versionName = "1.5.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         buildConfigField("String", "UPDATE_MANIFEST_BASE_URL", "\"$updateManifestBaseUrl\"")
         buildConfigField("String", "UPDATE_PRODUCT_ID", "\"ashpazyar\"")

@@ -1,0 +1,338 @@
+[
+  {
+    "title": "File:Persian halva.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Persian_halva.jpg/1280px-Persian_halva.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Persian_halva.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "مانفی",
+    "width": 4068,
+    "height": 2766,
+    "name": "dessert_2",
+    "query": "persian halva",
+    "file": "food-photos/raw\\dessert_2.jpg"
+  },
+  {
+    "title": "File:Naneli ayran - Dara.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Naneli_ayran_-_Dara.jpg/1280px-Naneli_ayran_-_Dara.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Naneli_ayran_-_Dara.jpg",
+    "license": "CC0",
+    "artist": "Hamdigumus",
+    "width": 3456,
+    "height": 5184,
+    "name": "drink_1",
+    "query": "doogh yogurt drink",
+    "file": "food-photos/raw\\drink_1.jpg"
+  },
+  {
+    "title": "File:Five egg white fluffy omlette.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Five_egg_white_fluffy_omlette.jpg/1280px-Five_egg_white_fluffy_omlette.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Five_egg_white_fluffy_omlette.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Soumendrak",
+    "width": 4000,
+    "height": 1800,
+    "name": "breakfast_1",
+    "query": "tomato omelette pan",
+    "file": "food-photos/raw\\breakfast_1.jpg"
+  },
+  {
+    "title": "File:Kashk e Badamjan.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Kashk_e_Badamjan.jpg/1280px-Kashk_e_Badamjan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Kashk_e_Badamjan.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "مانفی",
+    "width": 3577,
+    "height": 2550,
+    "name": "appetizer_1",
+    "query": "kashk bademjan",
+    "file": "food-photos/raw\\appetizer_1.jpg"
+  },
+  {
+    "title": "File:Hummus with Olive Oil.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Hummus_with_Olive_Oil.jpg/1280px-Hummus_with_Olive_Oil.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Hummus_with_Olive_Oil.jpg",
+    "license": "CC BY 4.0",
+    "artist": "TechnoKittyCat",
+    "width": 1611,
+    "height": 1209,
+    "name": "appetizer_2",
+    "query": "hummus bowl",
+    "file": "food-photos/raw\\appetizer_2.jpg"
+  },
+  {
+    "title": "File:Barbari bread Iran.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Barbari_bread_Iran.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "page": "https://commons.wikimedia.org/wiki/File:Barbari_bread_Iran.jpg",
+    "license": "Attribution",
+    "artist": "Milad Mosapoor",
+    "width": 719,
+    "height": 1280,
+    "name": "bread_1",
+    "query": "barbari bread",
+    "file": "food-photos/raw\\bread_1.jpg"
+  },
+  {
+    "title": "File:Tomato and basil pasta (4925750112).jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/e6/Tomato_and_basil_pasta_%284925750112%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "page": "https://commons.wikimedia.org/wiki/File:Tomato_and_basil_pasta_(4925750112).jpg",
+    "license": "CC BY 2.0",
+    "artist": "Abi Porter",
+    "width": 1000,
+    "height": 667,
+    "name": "pasta_1",
+    "query": "pasta tomato basil",
+    "file": "food-photos/raw\\pasta_1.jpg"
+  },
+  {
+    "title": "File:Margherita Originale.JPG",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Margherita_Originale.JPG/1280px-Margherita_Originale.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Margherita_Originale.JPG",
+    "license": "CC BY-SA 3.0",
+    "artist": "Mario56",
+    "width": 2048,
+    "height": 1536,
+    "name": "pizza_1",
+    "query": "margherita pizza",
+    "file": "food-photos/raw\\pizza_1.jpg"
+  },
+  {
+    "title": "File:Grilled fish with vegetables and lemon.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Grilled_fish_with_vegetables_and_lemon.jpg/1280px-Grilled_fish_with_vegetables_and_lemon.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Grilled_fish_with_vegetables_and_lemon.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Luca.favorido",
+    "width": 4160,
+    "height": 3120,
+    "name": "seafood_1",
+    "query": "grilled fish lemon",
+    "file": "food-photos/raw\\seafood_1.jpg"
+  },
+  {
+    "title": "File:Rice and beans stew in bowl.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Rice_and_beans_stew_in_bowl.jpg/1280px-Rice_and_beans_stew_in_bowl.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Rice_and_beans_stew_in_bowl.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "daSupremo",
+    "width": 1848,
+    "height": 1654,
+    "name": "generic_2",
+    "query": "rice and stew bowl",
+    "file": "food-photos/raw\\generic_2.jpg"
+  },
+  {
+    "title": "File:Loobia Polo.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Loobia_Polo.jpg/1280px-Loobia_Polo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Loobia_Polo.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "مانفی",
+    "width": 4197,
+    "height": 2778,
+    "name": "rice_4",
+    "query": "lubia polo",
+    "file": "food-photos/raw\\rice_4.jpg"
+  },
+  {
+    "title": "File:Eggplant stew persian.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Eggplant_stew_persian.jpg/1280px-Eggplant_stew_persian.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Eggplant_stew_persian.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "مانفی",
+    "width": 3066,
+    "height": 2365,
+    "name": "stew_4",
+    "query": "khoresh bademjan",
+    "file": "food-photos/raw\\stew_4.jpg"
+  },
+  {
+    "title": "File:Chenjeh.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Chenjeh.jpg/1280px-Chenjeh.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Chenjeh.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "مانفی",
+    "width": 3495,
+    "height": 2312,
+    "name": "kabab_4",
+    "query": "chenjeh kabab",
+    "file": "food-photos/raw\\kabab_4.jpg"
+  },
+  {
+    "title": "File:Bowl of lentil soup with green and red lentils.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Bowl_of_lentil_soup_with_green_and_red_lentils.jpg/1280px-Bowl_of_lentil_soup_with_green_and_red_lentils.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Bowl_of_lentil_soup_with_green_and_red_lentils.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Whoisjohngalt",
+    "width": 4608,
+    "height": 3456,
+    "name": "soup_3",
+    "query": "lentil soup bowl",
+    "file": "food-photos/raw\\soup_3.jpg"
+  },
+  {
+    "title": "File:Beef and barley soup with onions (4414603404) (2).jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Beef_and_barley_soup_with_onions_%284414603404%29_%282%29.jpg/1280px-Beef_and_barley_soup_with_onions_%284414603404%29_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Beef_and_barley_soup_with_onions_(4414603404)_(2).jpg",
+    "license": "CC BY 2.0",
+    "artist": "jeffreyw",
+    "width": 1600,
+    "height": 1063,
+    "name": "soup_4",
+    "query": "barley soup",
+    "file": "food-photos/raw\\soup_4.jpg"
+  },
+  {
+    "title": "File:Persian Salad Olivieh 3.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Persian_Salad_Olivieh_3.jpg/1280px-Persian_Salad_Olivieh_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Persian_Salad_Olivieh_3.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Emergency doc",
+    "width": 4608,
+    "height": 2304,
+    "name": "salad_3",
+    "query": "olivieh salad",
+    "file": "food-photos/raw\\salad_3.jpg"
+  },
+  {
+    "title": "File:Cucumber onion and tomato salad with mint coriander and lemon.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Cucumber_onion_and_tomato_salad_with_mint_coriander_and_lemon.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "page": "https://commons.wikimedia.org/wiki/File:Cucumber_onion_and_tomato_salad_with_mint_coriander_and_lemon.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Voxbyrox",
+    "width": 945,
+    "height": 2048,
+    "name": "salad_4",
+    "query": "cucumber tomato onion salad",
+    "file": "food-photos/raw\\salad_4.jpg"
+  },
+  {
+    "title": "File:Faloodeh1.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Faloodeh1.jpg/1280px-Faloodeh1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Faloodeh1.jpg",
+    "license": "CC BY-SA 3.0",
+    "artist": "Rka11111",
+    "width": 2118,
+    "height": 2576,
+    "name": "dessert_3",
+    "query": "faloodeh",
+    "file": "food-photos/raw\\dessert_3.jpg"
+  },
+  {
+    "title": "File:Mint lemonade in summer.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/a1/Mint_lemonade_in_summer.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "page": "https://commons.wikimedia.org/wiki/File:Mint_lemonade_in_summer.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Twilightin",
+    "width": 981,
+    "height": 1674,
+    "name": "drink_3",
+    "query": "mint lemonade glass",
+    "file": "food-photos/raw\\drink_3.jpg"
+  },
+  {
+    "title": "File:Tomato and eggs.JPG",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/53/Tomato_and_eggs.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "page": "https://commons.wikimedia.org/wiki/File:Tomato_and_eggs.JPG",
+    "license": "CC BY-SA 3.0",
+    "artist": "Godofnanjing",
+    "width": 1200,
+    "height": 1600,
+    "name": "breakfast_3",
+    "query": "scrambled eggs tomato plate",
+    "file": "food-photos/raw\\breakfast_3.jpg"
+  },
+  {
+    "name": "rice_1",
+    "title": "File:Zereshk polo - Riso con crespini.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/06/Zereshk_polo_-_Riso_con_crespini.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "page": "https://commons.wikimedia.org/wiki/File:Zereshk_polo_-_Riso_con_crespini.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Marcuscalabresus"
+  },
+  {
+    "name": "rice_2",
+    "title": "File:Baghala polo.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/1/17/Baghala_polo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "page": "https://commons.wikimedia.org/wiki/File:Baghala_polo.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "مانفی"
+  },
+  {
+    "name": "stew_1",
+    "title": "File:Ghormeh Sabzi.JPG",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Ghormeh_Sabzi.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "page": "https://commons.wikimedia.org/wiki/File:Ghormeh_Sabzi.JPG",
+    "license": "CC0",
+    "artist": "Amin Majidi"
+  },
+  {
+    "name": "stew_2",
+    "title": "File:Gheymeh stew.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/d/db/Gheymeh_stew.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "page": "https://commons.wikimedia.org/wiki/File:Gheymeh_stew.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Kalpase"
+  },
+  {
+    "name": "stew_3",
+    "title": "File:Khoresht-e fesenjan.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Khoresht-e_fesenjan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "page": "https://commons.wikimedia.org/wiki/File:Khoresht-e_fesenjan.jpg",
+    "license": "CC BY 2.0",
+    "artist": "stringparts"
+  },
+  {
+    "name": "kabab_1",
+    "title": "File:Kabab koobideh 2012.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/3/39/Kabab_koobideh_2012.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "page": "https://commons.wikimedia.org/wiki/File:Kabab_koobideh_2012.jpg",
+    "license": "CC BY-SA 3.0",
+    "artist": "Roozitaa"
+  },
+  {
+    "name": "kabab_2",
+    "title": "File:Jujeh Kabob.JPG",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Jujeh_Kabob.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "page": "https://commons.wikimedia.org/wiki/File:Jujeh_Kabob.JPG",
+    "license": "CC BY-SA 4.0",
+    "artist": "Fl4812a"
+  },
+  {
+    "name": "kabab_3",
+    "title": "File:Best galauti and lakhnawi kababs in Delhi.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Best_galauti_and_lakhnawi_kababs_in_Delhi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "page": "https://commons.wikimedia.org/wiki/File:Best_galauti_and_lakhnawi_kababs_in_Delhi.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Realanant 1995"
+  },
+  {
+    "name": "soup_1",
+    "title": "File:Ash Reshteh.JPG",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/54/Ash_Reshteh.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "page": "https://commons.wikimedia.org/wiki/File:Ash_Reshteh.JPG",
+    "license": "CC BY-SA 3.0",
+    "artist": "AilinParsa"
+  },
+  {
+    "name": "salad_1",
+    "title": "File:Unmixed-shirazi-salad-iran-flag.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Unmixed-shirazi-salad-iran-flag.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "page": "https://commons.wikimedia.org/wiki/File:Unmixed-shirazi-salad-iran-flag.jpg",
+    "license": "CC BY 2.0",
+    "artist": "maHidoodi"
+  },
+  {
+    "name": "salad_2",
+    "title": "File:Small Salad Bowl - One Market, One Garden Brighton 2025.jpg",
+    "url": null,
+    "page": "https://commons.wikimedia.org/wiki/File:Small_Salad_Bowl_-_One_Market,_One_Garden_Brighton_2025.jpg",
+    "license": "CC0",
+    "artist": ""
+  },
+  {
+    "name": "dessert_1",
+    "title": "File:Shole-zrad-2014.JPG",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/1/10/Shole-zrad-2014.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "page": "https://commons.wikimedia.org/wiki/File:Shole-zrad-2014.JPG",
+    "license": "CC BY-SA 4.0",
+    "artist": "Rezarad"
+  }
+]

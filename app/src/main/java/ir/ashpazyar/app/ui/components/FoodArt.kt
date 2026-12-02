@@ -1,6 +1,7 @@
 package ir.ashpazyar.app.ui.components
 
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -19,6 +20,7 @@ import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.rotate
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import ir.ashpazyar.app.domain.model.Recipe
@@ -29,8 +31,10 @@ import kotlin.math.sqrt
 import kotlin.random.Random
 
 /**
- * نوع ظرف/بافت غذا برای تصویرسازی اختصاصی هر دستور.
- * تصویرها کاملاً با Compose کشیده می‌شوند و هیچ تصویر اینترنتی یا استوک استفاده نمی‌شود.
+ * نوع ظرف/بافت غذا برای انتخاب تصویر اختصاصی هر دستور.
+ *
+ * ترتیب کار: نخست عکس واقعیِ بسته‌بندی‌شده در assets/food (بدون نیاز به اینترنت)
+ * و اگر عکسی برای آن نوع موجود نباشد، تصویرسازی Compose کشیده می‌شود.
  */
 enum class DishKind {
     RICE, STEW, KABAB, SOUP, SALAD, DESSERT, DRINK, BREAKFAST,
@@ -63,13 +67,23 @@ object DishArt {
 
 @Composable
 fun FoodArt(recipe: Recipe, modifier: Modifier = Modifier, corner: Dp = 28.dp) {
-    DishArtCanvas(
-        kind = DishArt.kindOf(recipe),
-        style = recipe.heroStyle,
-        seed = recipe.id.hashCode(),
-        modifier = modifier,
-        corner = corner
-    )
+    val photo = rememberRecipePhoto(recipe)
+    if (photo != null) {
+        Image(
+            bitmap = photo,
+            contentDescription = recipe.title,
+            contentScale = ContentScale.Crop,
+            modifier = modifier.clip(RoundedCornerShape(corner))
+        )
+    } else {
+        DishArtCanvas(
+            kind = DishArt.kindOf(recipe),
+            style = recipe.heroStyle,
+            seed = recipe.id.hashCode(),
+            modifier = modifier,
+            corner = corner
+        )
+    }
 }
 
 @Composable

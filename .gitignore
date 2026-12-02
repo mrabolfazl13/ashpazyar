@@ -28,3 +28,14 @@ tools/__pycache__/
 
 # WorkBuddy local project memory
 .workbuddy-ai/
+
+# Raw/third-party photo downloads (only the processed assets under
+# app/src/main/assets/food and the credits JSON are kept in the repo)
+food-photos/raw/
+food-photos/candidates/
+food-photos/*.html
+food-photos/*sheet*.png
+food-photos/*.log
+food-photos/NOTICES.md
+
+food-photos/candidates.json

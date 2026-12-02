@@ -1,0 +1,29 @@
+# slot  source
+# عکسهای Select شده از Wikimedia Commons؛ مقصد: app/src/main/assets/food/<slot>.jpg
+
+rice_1        food-photos/raw/rice_1.jpg
+rice_2        food-photos/raw/rice_2.jpg
+rice_4        food-photos/raw/rice_4.jpg
+stew_1        food-photos/raw/stew_1.jpg
+stew_2        food-photos/raw/stew_2.jpg
+stew_3        food-photos/raw/stew_3.jpg
+stew_4        food-photos/raw/stew_4.jpg
+kabab_1       food-photos/raw/kabab_1.jpg
+kabab_2       food-photos/raw/kabab_2.jpg
+kabab_4       food-photos/raw/kabab_4.jpg
+soup_1        food-photos/raw/soup_1.jpg
+soup_3        food-photos/raw/soup_3.jpg
+salad_2       food-photos/raw/salad_2.jpg
+salad_4       food-photos/raw/salad_4.jpg
+dessert_1     food-photos/raw/dessert_1.jpg
+dessert_2     food-photos/raw/dessert_2.jpg
+drink_1       food-photos/raw/drink_1.jpg
+drink_3       food-photos/raw/drink_3.jpg
+breakfast_1   food-photos/raw/breakfast_1.jpg
+breakfast_3   food-photos/raw/breakfast_3.jpg
+appetizer_1   food-photos/raw/appetizer_1.jpg
+appetizer_2   food-photos/raw/appetizer_2.jpg
+bread_1       food-photos/raw/bread_1.jpg
+pasta_1       food-photos/raw/pasta_1.jpg
+pizza_1       food-photos/raw/pizza_1.jpg
+seafood_1     food-photos/raw/seafood_1.jpg
